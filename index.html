@@ -1,0 +1,1235 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+    <title>Media Hyde</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="shortcut icon" href="https://i.pinimg.com/736x/1d/15/5b/1d155b07cb2ad9daf581f5f559f7ac4a.jpg"
+        type="image/x-icon">
+    <style>
+        /* ================= GLOBAL RESET ================= */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* ================= HEADER ================= */
+        .top-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 5%;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo img {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+        }
+
+        .logo p {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #333;
+        }
+
+        .right-side {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 15px;
+        }
+
+        .social-icons i {
+            font-size: 1.2rem;
+            color: #333;
+            transition: transform 0.3s ease;
+        }
+
+        .social-icons i:hover {
+            transform: scale(1.3);
+        }
+
+        .search-box {
+            position: relative;
+            width: 250px;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 10px 40px 10px 15px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            font-size: 0.9rem;
+        }
+
+        .search-box button {
+            position: absolute;
+            right: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: #666;
+            transition: transform 0.3s ease;
+        }
+
+        .search-box button:hover {
+            transform: translateY(-60%);
+        }
+
+        /* ================= NAVBAR ================= */
+        .navbar {
+            position: sticky;
+            top: 0;
+            background: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+            padding: 15px 5%;
+            border-top: 1px solid #eee;
+            border-bottom: 1px solid #eee;
+            flex-wrap: wrap;
+            z-index: 1000;
+            transition: top 0.3s ease;
+        }
+
+        .navbar a {
+            padding: 8px 15px;
+            font-weight: bold;
+            color: #000;
+            border-radius: 4px;
+            transition: background 0.3s ease;
+            white-space: nowrap;
+            font-size: 0.95rem;
+        }
+
+        .navbar a:hover,
+        .navbar a.active {
+            background: #f0f0f0;
+        }
+
+        .theme-btn {
+            margin-left: auto;
+            cursor: pointer;
+            font-size: 1.2rem;
+            color: #333;
+        }
+
+        /* ================= DARK MODE ================= */
+        .dark {
+            background: #000 !important;
+            color: #fff !important;
+        }
+
+        .dark .navbar {
+            background: #000 !important;
+            border-color: #333;
+        }
+
+        .dark .navbar a {
+            color: #fff;
+        }
+
+        .dark .navbar a:hover,
+        .dark .navbar a.active {
+            background: #333;
+        }
+
+        .dark .social-icons i,
+        .dark .theme-btn {
+            color: #fff;
+        }
+
+        .dark .search-box input {
+            background: #222;
+            border-color: #444;
+            color: #fff;
+        }
+
+        .dark .ad-section {
+            background: #fff !important;
+            color: #000 !important;
+        }
+
+        /* ================= HEADLINE SECTION ================= */
+        .headline-section {
+            padding: 40px 5%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            background: #000;
+            color: white;
+            text-align: center;
+            padding: 15px 30px;
+            font-size: 1.8rem;
+            margin-bottom: 40px;
+            display: inline-block;
+            position: relative;
+        }
+
+        .headline-card {
+            display: flex;
+            align-items: flex-start;
+            gap: 40px;
+            margin-bottom: 50px;
+        }
+
+        .headline-card.reverse {
+            flex-direction: row-reverse;
+        }
+
+        .headline-image {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .headline-image img {
+            width: 100%;
+            height: auto;
+            border-radius: 8px;
+            object-fit: cover;
+        }
+
+        .headline-content {
+            flex: 1;
+        }
+
+        .headline-content h2 {
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+            line-height: 1.3;
+            text-decoration: underline 5px transparent;
+            transition: all 0.3s;
+        }
+
+        .headline-content h2:hover {
+            text-decoration-color: #ffad33;
+        }
+
+        .headline-content p {
+            color: #555;
+            font-size: 1.1rem;
+            line-height: 1.6;
+        }
+
+        .dark .headline-content p {
+            color: #ccc;
+        }
+
+        .dark .section-title {
+            background: #000;
+        }
+
+        /* ================= POLITICS SECTION ================= */
+        .politics-section {
+            padding: 40px 5%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .politics-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .politics-title {
+            background: #000;
+            color: white;
+            padding: 10px 25px;
+            font-size: 1.8rem;
+        }
+
+        .more-link {
+            color: #666;
+            font-style: italic;
+        }
+
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 25px;
+        }
+
+        .card {
+            background: white;
+            border: 1px solid #eee;
+            border-radius: 8px;
+            overflow: hidden;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .card img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+        }
+
+        .card-content {
+            padding: 20px;
+        }
+
+        .card h3 {
+            font-size: 1.1rem;
+            margin-bottom: 10px;
+            line-height: 1.4;
+            text-decoration: underline 5px transparent;
+            transition: all 0.3s;
+        }
+
+        .card h3:hover {
+            text-decoration-color: #ffad33;
+        }
+
+        .card p {
+            color: #666;
+            font-size: 0.95rem;
+            margin-bottom: 15px;
+        }
+
+        .meta {
+            color: #888;
+            font-size: 0.85rem;
+            display: flex;
+            gap: 10px;
+        }
+
+        .dark .card {
+            background: #111;
+            border-color: #333;
+        }
+
+        .dark .card p {
+            color: #aaa;
+        }
+
+        .dark .meta {
+            color: #888;
+        }
+
+        /* ================= BUSINESS SECTION ================= */
+        .business-section {
+            padding: 40px 5%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* ================= ENTERTAINMENT & EDUCATION ================= */
+        .ent-edu-section {
+            padding: 40px 5%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .columns-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+        }
+
+        .column {
+            background: white;
+            padding: 25px;
+            border-radius: 8px;
+            border: 1px solid #eee;
+        }
+
+        .column-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #000;
+        }
+
+        .column-title {
+            font-size: 1.5rem;
+            font-weight: bold;
+            padding-left: 10px;
+            border-left: 5px solid #000;
+        }
+
+        .post-item {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 25px;
+            padding-bottom: 25px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .post-item:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        .post-item img {
+            width: 120px;
+            height: 90px;
+            object-fit: cover;
+            border-radius: 4px;
+        }
+
+        .post-content h4 {
+            font-size: 1rem;
+            margin-bottom: 8px;
+            line-height: 1.3;
+        }
+
+        .post-content p {
+            color: #666;
+            font-size: 0.9rem;
+            margin-bottom: 10px;
+        }
+
+        .dark .column {
+            background: #111;
+            border-color: #333;
+        }
+
+        .dark .column-header {
+            border-color: #fff;
+        }
+
+        .dark .column-title {
+            border-color: #fff;
+        }
+
+        .dark .post-item {
+            border-color: #333;
+        }
+
+        /* ================= HEALTH SECTION ================= */
+        .health-section {
+            padding: 40px 5%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* ================= CLIMATE SECTION ================= */
+        .climate-section {
+            padding: 40px 5%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .featured-card {
+            display: flex;
+            align-items: center;
+            gap: 40px;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+        }
+
+        .featured-card img {
+            width: 50%;
+            max-width: 500px;
+            border-radius: 8px;
+            object-fit: cover;
+        }
+
+        .featured-content h1 {
+            font-size: 2rem;
+            margin-bottom: 15px;
+            line-height: 1.3;
+            text-decoration: underline 5px transparent;
+            transition: all 0.3s;
+        }
+
+        .featured-content h1:hover {
+            text-decoration-color: #ffad33;
+        }
+
+        .featured-content p {
+            color: #555;
+            font-size: 1.1rem;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .read-more {
+            color: #000;
+            font-weight: bold;
+            font-size: 0.9rem;
+        }
+
+        .dark .featured-card {
+            background: #111;
+        }
+
+        .dark .read-more {
+            color: #fff;
+        }
+
+        /* ================= SPORTS/METRO/RELIGION ================= */
+        .sections-grid {
+            padding: 40px 5%;
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .category-card {
+            background: white;
+            padding: 25px;
+            border-radius: 8px;
+            border: 1px solid #eee;
+        }
+
+        .category-title {
+            font-size: 1.3rem;
+            font-weight: bold;
+            padding-left: 10px;
+            border-left: 5px solid #000;
+            margin-bottom: 20px;
+        }
+
+        .dark .category-card {
+            background: #111;
+            border-color: #333;
+        }
+
+        .dark .category-title {
+            border-color: #fff;
+        }
+
+        /* ================= FOOTER ================= */
+        .main-footer {
+            background: white;
+            padding: 50px 5%;
+            margin-top: 60px;
+            border-top: 1px solid #ddd;
+        }
+
+        .footer-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .footer-logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .footer-logo img {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+        }
+
+        .footer-title {
+            font-size: 2.5rem;
+            font-weight: bold;
+        }
+
+        .footer-social {
+            display: flex;
+            gap: 20px;
+        }
+
+        .footer-social i {
+            font-size: 1.5rem;
+            color: #333;
+            transition: all 0.3s ease;
+        }
+
+        .footer-social i:hover {
+            color: #ff9e2a;
+            transform: scale(1.2);
+        }
+
+        .footer-sections {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-box h3 {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            padding-left: 10px;
+            border-left: 5px solid #000;
+        }
+
+        .footer-box ul {
+            list-style: none;
+        }
+
+        .footer-box li {
+            margin-bottom: 10px;
+        }
+
+        .footer-link {
+            color: #333;
+            transition: color 0.3s ease;
+        }
+
+        .footer-link:hover {
+            color: #ff9e2a;
+        }
+
+        .copy-text {
+            text-align: center;
+            color: #666;
+            padding-top: 30px;
+            border-top: 1px solid #eee;
+        }
+
+        .dark .main-footer {
+            background: #000;
+            border-color: #333;
+        }
+
+        .dark .footer-social i,
+        .dark .footer-link,
+        .dark .footer-title,
+        .dark .footer-box h3 {
+            color: #fff;
+        }
+
+        .dark .copy-text {
+            color: #aaa;
+            border-color: #333;
+        }
+
+        .dark .footer-box h3 {
+            border-color: #fff;
+        }
+
+        /* ================= AD SECTION ================= */
+        .ad-section {
+            text-align: center;
+            padding: 20px;
+            background: #f9f9f9;
+            margin: 20px 0;
+            font-weight: bold;
+            color: #666;
+        }
+
+        /* ================= RESPONSIVE DESIGN ================= */
+
+        /* Tablet */
+        @media (max-width: 992px) {
+            .headline-card,
+            .featured-card {
+                flex-direction: column;
+                gap: 25px;
+            }
+            
+            .headline-image,
+            .featured-card img {
+                width: 100%;
+                min-width: auto;
+            }
+            
+            .cards-grid {
+                grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            }
+            
+            .footer-title {
+                font-size: 2rem;
+            }
+        }
+
+        /* Mobile */
+        @media (max-width: 768px) {
+            .top-header {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .right-side {
+                justify-content: center;
+            }
+            
+            .search-box {
+                width: 100%;
+                max-width: 400px;
+            }
+            
+            .navbar {
+                justify-content: center;
+                gap: 10px;
+                padding: 10px;
+            }
+            
+            .navbar a {
+                font-size: 0.85rem;
+                padding: 6px 10px;
+            }
+            
+            .section-title,
+            .politics-title {
+                font-size: 1.5rem;
+                display: block;
+                text-align: center;
+                width: 100%;
+            }
+            
+            .headline-content h2 {
+                font-size: 1.5rem;
+            }
+            
+            .featured-content h1 {
+                font-size: 1.6rem;
+            }
+            
+            .post-item {
+                flex-direction: column;
+            }
+            
+            .post-item img {
+                width: 100%;
+                height: 200px;
+            }
+            
+            .footer-top {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .footer-sections {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Small Mobile */
+        @media (max-width: 576px) {
+            .logo p {
+                font-size: 1.5rem;
+            }
+            
+            .logo img {
+                width: 60px;
+                height: 60px;
+            }
+            
+            .headline-content h2 {
+                font-size: 1.3rem;
+            }
+            
+            .featured-content h1 {
+                font-size: 1.4rem;
+            }
+            
+            .cards-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .columns-container,
+            .sections-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .footer-title {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- HEADER -->
+    <header class="top-header">
+        <div class="logo">
+            <a href="index.html">
+                <img src="https://i.pinimg.com/736x/1d/15/5b/1d155b07cb2ad9daf581f5f559f7ac4a.jpg" alt="Logo">
+                <p>the_time_of_unity</p>
+            </a>
+        </div>
+        <div class="right-side">
+            <div class="social-icons">
+                <a href="#"><i class="fab fa-facebook-f"></i></a>
+                <a href="#"><i class="fab fa-x-twitter"></i></a>
+                <a href="#"><i class="fab fa-youtube"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-whatsapp"></i></a>
+            </div>
+            <div class="search-box">
+                <input type="text" placeholder="Search Headlines, News...">
+                <button><i class="fas fa-arrow-right"></i></button>
+            </div>
+        </div>
+    </header>
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <a href="index.html" class="active">Home</a>
+        <a href="politics.html">Politics</a>
+        <a href="Education.html">Education</a>
+        <a href="Entertainment.html">Entertainment</a>
+        <a href="Sports.html">Sports</a>
+        <a href="Blogs.html">Blogs</a>
+        <a href="Business.html">Business & Commerce</a>
+        <div class="theme-btn"><i class="fas fa-sun"></i></div>
+    </nav>
+
+    <!-- AD -->
+    <div class="ad-section">– Advertisement –</div>
+
+    <!-- HEADLINES -->
+    <section class="headline-section">
+        <h2 class="section-title">Headlines</h2>
+        
+        <div class="headline-card">
+            <div class="headline-image">
+                <img src="https://mediahyde.com/wp-content/uploads/2025/12/Karachi-Fire-1.webp" alt="Karachi Fire">
+            </div>
+            <div class="headline-content">
+                <h2>Karachi: Massive Fire Erupts at Garment Factory in Export Processing Zone</h2>
+                <p>A major fire broke out at a garment factory inside Karachi's Export Processing Zone on Monday, triggering panic among workers and prompting a rapid response from fire brigades...</p>
+            </div>
+        </div>
+
+        <div class="headline-card reverse">
+            <div class="headline-image">
+                <img src="https://mediahyde.com/wp-content/smush-webp/2025/12/marco-rubio-news-330x220.jpg.webp" alt="US Lawmakers">
+            </div>
+            <div class="headline-content">
+                <h2>40 US Lawmakers Raise Alarm Over Pakistan's Human Rights Crisis</h2>
+                <p>More than 40 US lawmakers have urged Secretary of State Marco Rubio to take immediate action...</p>
+            </div>
+        </div>
+
+        <div class="headline-card">
+            <div class="headline-image">
+                <img src="https://mediahyde.com/wp-content/smush-webp/2025/12/those-who-backstab-pakistan-will-get-befitting-reply-army-chief-asim-munir-takes-a-dig-at-iran_1-330x220.jpg.webp" alt="Asim Munir">
+            </div>
+            <div class="headline-content">
+                <h2>PM OKs Asim Munir as Pakistan's First Chief of Defence Forces</h2>
+                <p>Prime Minister Shehbaz Sharif has approved the appointment of Field Marshal Asim Munir as the country's first Chief of Defence Forces...</p>
+            </div>
+        </div>
+
+        <div class="headline-card reverse">
+            <div class="headline-image">
+                <img src="https://mediahyde.com/wp-content/uploads/2025/12/637425_721098_updates-330x220.webp" alt="Pakistan News">
+            </div>
+            <div class="headline-content">
+                <h2>Pakistan Set to "Soar to Greater Heights," Says Field Marshal Asim Munir</h2>
+                <p>ISLAMABAD: Chief of Army Staff (COAS) Field Marshal Asim Munir has said that Pakistan is poised for greater achievements...</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- AD -->
+    <div class="ad-section">– Advertisement –</div>
+
+    <!-- POLITICS -->
+    <section class="politics-section">
+        <div class="politics-header">
+            <h2 class="politics-title">Politics</h2>
+            <a href="#" class="more-link">More Posts <i class="fas fa-arrow-right"></i></a>
+        </div>
+        
+        <div class="cards-grid">
+            <div class="card">
+                <img src="../image/Abid Chacu.png" alt="Abid Sher Ali">
+                <div class="card-content">
+                    <h3>Abid Sher Ali Elected Senator Unopposed, Seen as Boost for PML-N</h3>
+                    <p>PML-N leader Abid Sher Ali has been elected Senator unopposed, strengthening the party's position...</p>
+                    <div class="meta">
+                        <span>By Aiza Uddin</span>
+                        <span>• December 8, 2025</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card">
+                <img src="../image/Confarance Room.png" alt="National Assembly">
+                <div class="card-content">
+                    <h3>New Party Position Emerges in National Assembly After By-Elections</h3>
+                    <p>Following the recent by-elections, the political landscape of the National Assembly has shifted...</p>
+                    <div class="meta">
+                        <span>By Aiza Uddin</span>
+                        <span>• December 6, 2025</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card">
+                <img src="../image/petrol.png" alt="Petrol Prices">
+                <div class="card-content">
+                    <h3>Government Cuts Petroleum Prices: Relief for Fuel Consumers</h3>
+                    <p>The government has announced a reduction in prices of major petroleum products...</p>
+                    <div class="meta">
+                        <span>By Aiza Uddin</span>
+                        <span>• December 1, 2025</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- BUSINESS -->
+    <section class="business-section">
+        <div class="politics-header">
+            <h2 class="politics-title">Business & Commerce</h2>
+            <a href="#" class="more-link">More Posts <i class="fas fa-arrow-right"></i></a>
+        </div>
+        
+        <div class="cards-grid">
+            <div class="card">
+                <img src="../image/Tomato And Onion.png" alt="Vegetables">
+                <div class="card-content">
+                    <h3>Tomatoes, Onions Lead Decline as Inflation Falls by 0.64%</h3>
+                    <p>The country witnessed a decline in weekly inflation, with tomatoes and onions showing significant price drops...</p>
+                    <div class="meta">
+                        <span>By Salman Khan</span>
+                        <span>• December 5, 2025</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card">
+                <img src="../image/Imf.png" alt="IMF">
+                <div class="card-content">
+                    <h3>Govt Targets Zero Circular Debt Inflow to Meet IMF Condition</h3>
+                    <p>ISLAMABAD: The federal government has decided to bring the power sector's circular debt to zero...</p>
+                    <div class="meta">
+                        <span>By Sana Mustafa</span>
+                        <span>• November 27, 2025</span>
+                    </div>
+                </div>
+            </div>
+             <div class="card">
+                <img src="../image/Imf.png" alt="IMF">
+                <div class="card-content">
+                    <h3>Govt Targets Zero Circular Debt Inflow to Meet IMF Condition</h3>
+                    <p>ISLAMABAD: The federal government has decided to bring the power sector's circular debt to zero...</p>
+                    <div class="meta">
+                        <span>By Sana Mustafa</span>
+                        <span>• November 27, 2025</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        </div>
+    </section>
+
+    <!-- ENTERTAINMENT & EDUCATION -->
+    <section class="ent-edu-section">
+        <div class="columns-container">
+            <div class="column">
+                <div class="column-header">
+                    <h3 class="column-title">Entertainment</h3>
+                    <a href="#" class="more-link">More Posts</a>
+                </div>
+                
+                <div class="post-item">
+                    <img src="../image/Shadi Card.png" alt="Wedding">
+                    <div class="post-content">
+                        <h4>Hina Niazi's Wedding Festivities Begin with a Heartwarming Dua‑e‑Khair</h4>
+                        <p>The wedding celebrations officially began with traditional ceremonies...</p>
+                        <div class="meta">By Sameer Sheikh — December 9, 2025</div>
+                    </div>
+                </div>
+                
+                <div class="post-item">
+                    <img src="../image/Netflix.png" alt="Netflix">
+                    <div class="post-content">
+                        <h4>Netflix Buying EA, Fox & Disney Before Turning to Warner Bros.</h4>
+                        <p>New reporting reveals Netflix's expansion strategy in the entertainment industry...</p>
+                        <div class="meta">By Abdul Qavi — December 9, 2025</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="column">
+                <div class="column-header">
+                    <h3 class="column-title">Education</h3>
+                    <a href="#" class="more-link">More Posts</a>
+                </div>
+                
+                <div class="post-item">
+                    <img src="../image/Rangers.png" alt="School Security">
+                    <div class="post-content">
+                        <h4>Punjab Enforces New SOPs for All Schools Due to Threats</h4>
+                        <p>Punjab govt orders strict implementation of new security protocols in educational institutions...</p>
+                        <div class="meta">By Naureen Farooq — December 8, 2025</div>
+                    </div>
+                </div>
+                
+                <div class="post-item">
+                    <img src="../image/SChool Bus.png" alt="School Bus">
+                    <div class="post-content">
+                        <h4>Punjab EPA Seizes PU Buses Over Heavy Smoke</h4>
+                        <p>Lahore — The Punjab Environmental Protection Agency (EPA) has seized university buses...</p>
+                        <div class="meta">By Alisha Akhtar — December 7, 2025</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- HEALTH -->
+    <section class="health-section">
+        <div class="politics-header">
+            <h2 class="politics-title">Health</h2>
+            <a href="#" class="more-link">More Posts <i class="fas fa-arrow-right"></i></a>
+        </div>
+        
+        <div class="cards-grid">
+            <div class="card">
+                <img src="../image/Heart Beat.png" alt="Healthcare">
+                <div class="card-content">
+                    <h3>Free Treatment for Cancer and Heart Patients!</h3>
+                    <p>The Punjab government has announced a major relief for individuals suffering from cancer and heart diseases...</p>
+                    <div class="meta">
+                        <span>By Neha Ashraf</span>
+                        <span>• December 10, 2025</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card">
+                <img src="../image/Shugar.png" alt="Diabetes">
+                <div class="card-content">
+                    <h3>Study Warns of Increased Heart Attack Risk for Diabetics</h3>
+                    <p>A recent study has warned that diabetic patients face a significantly higher risk of heart attacks...</p>
+                    <div class="meta">
+                        <span>By Neha Ashraf</span>
+                        <span>• December 10, 2025</span>
+                    </div>
+                </div>
+            </div>
+             <div class="card">
+                <img src="../image/Shugar.png" alt="Diabetes">
+                <div class="card-content">
+                    <h3>Study Warns of Increased Heart Attack Risk for Diabetics</h3>
+                    <p>A recent study has warned that diabetic patients face a significantly higher risk of heart attacks...</p>
+                    <div class="meta">
+                        <span>By Neha Ashraf</span>
+                        <span>• December 10, 2025</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        </div>
+    </section>
+
+    <!-- CLIMATE -->
+    <section class="climate-section">
+        <div class="politics-header">
+            <h2 class="politics-title">Climate & Weather</h2>
+            <a href="#" class="more-link">More Posts <i class="fas fa-arrow-right"></i></a>
+        </div>
+        
+        <div class="featured-card">
+            <img src="../image/Peoples.png" alt="Water Crisis">
+            <div class="featured-content">
+                <h1>Pakistan Faces Water Crisis as 80% Lack Access to Safe Drinking Water</h1>
+                <div class="meta">By Anoosha Malik — December 11, 2025</div>
+                <p>Pakistan's Water Crisis Persists as Majority Still Lack Safe Drinking Water: ADB More than 80 percent of Pakistan's population lacks access to safe drinking water, according to a recent Asian Development Bank report...</p>
+                <a href="#" class="read-more">Read More →</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- SPORTS/METRO/RELIGION -->
+    <section class="sections-grid">
+        <div class="category-card">
+            <h3 class="category-title">Sports</h3>
+            <div class="card">
+                <img src="../image/schin.webp" alt="Sachin and Messi">
+                <div class="card-content">
+                    <h3>Sachin Tendulkar and Lionel Messi Meet, Photo Goes Viral</h3>
+                    <p>Two of the biggest legends from the worlds of cricket and football were seen together...</p>
+                    <div class="meta">
+                        <span>By Niaz Ali</span>
+                        <span>• December 13, 2025</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="category-card">
+            <h3 class="category-title">Metropolitan</h3>
+            <div class="card">
+                <img src="../image/bus.gif" alt="Trailer Accident">
+                <div class="card-content">
+                    <h3>Trailer Involved in Fatal Accident in Mauripur Traced and Seized</h3>
+                    <p>The trailer that ran over young motorcyclists in Karachi's Mauripur area has been traced...</p>
+                    <div class="meta">
+                        <span>By Aiza Uddin</span>
+                        <span>• December 13, 2025</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="category-card">
+            <h3 class="category-title">Religious</h3>
+            <div class="card">
+                <img src="../image/mufti.webp" alt="Mufti Muneeb">
+                <div class="card-content">
+                    <h3>Mufti Muneeb-ur-Rehman Elected President of Tanzeem-ul-Madaris</h3>
+                    <p>December 14, 2025: The central council meeting of Tanzeem-ul-Madaris has elected Mufti Muneeb-ur-Rehman...</p>
+                    <div class="meta">
+                        <span>By Wajeeha Batool</span>
+                        <span>• December 14, 2025</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="main-footer">
+        <div class="footer-top">
+            <a href="index.html" class="footer-logo">
+                <img src="https://i.pinimg.com/736x/1d/15/5b/1d155b07cb2ad9daf581f5f559f7ac4a.jpg" alt="Logo">
+                <p class="footer-title">the_time_of_unity</p>
+            </a>
+            
+            <div class="footer-social">
+                <a href="#"><i class="fab fa-facebook"></i></a>
+                <a href="#"><i class="fab fa-x-twitter"></i></a>
+                <a href="#"><i class="fab fa-youtube"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-whatsapp"></i></a>
+            </div>
+        </div>
+        
+        <div class="footer-sections">
+            <div class="footer-box">
+                <h3>About Us</h3>
+                <p><b>Media Topu Network:</b> Your instant connection to breaking stories and live updates. Stay informed with real-time coverage across politics, tech, entertainment, and more.</p>
+            </div>
+            
+            <div class="footer-box">
+                <h3>Top Categories</h3>
+                <ul>
+                    <li><a class="footer-link" href="index.html">Headline</a></li>
+                    <li><a class="footer-link" href="politics.html">Politics</a></li>
+                    <li><a class="footer-link" href="Entertainment.html">Entertainment</a></li>
+                    <li><a class="footer-link" href="Education.html">Education</a></li>
+                    <li><a class="footer-link" href="Sports.html">Sports</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-box">
+                <h3>Useful Links</h3>
+                <ul>
+                    <li><a class="footer-link" href="Contact Us.html">Contact Us</a></li>
+                    <li><a class="footer-link" href="Privacy Policy.html">Privacy Policy</a></li>
+                    <li><a class="footer-link" href="Terms & Conditions.html">Terms & Conditions</a></li>
+                </ul>
+            </div>
+        </div>
+        
+        <p class="copy-text">© 2025 Media Topu Network. All Rights Reserved.</p>
+    </footer>
+
+    <script>
+        // Dark/Light Mode Toggle
+        const themeBtnIcon = document.querySelector(".theme-btn i");
+        
+        if (localStorage.getItem("theme") === "dark") {
+            document.body.classList.add("dark");
+            themeBtnIcon.classList.remove("fa-sun");
+            themeBtnIcon.classList.add("fa-moon");
+        }
+        
+        document.querySelector(".theme-btn").addEventListener("click", function () {
+            document.body.classList.toggle("dark");
+            
+            themeBtnIcon.classList.add("rotate");
+            setTimeout(() => themeBtnIcon.classList.remove("rotate"), 300);
+            
+            if (document.body.classList.contains("dark")) {
+                localStorage.setItem("theme", "dark");
+                themeBtnIcon.classList.remove("fa-sun");
+                themeBtnIcon.classList.add("fa-moon");
+            } else {
+                localStorage.setItem("theme", "light");
+                themeBtnIcon.classList.remove("fa-moon");
+                themeBtnIcon.classList.add("fa-sun");
+            }
+        });
+        
+        // Navbar Hide/Show on Scroll
+        let lastScrollTop = 0;
+        const navbar = document.querySelector('.navbar');
+        
+        window.addEventListener('scroll', function () {
+            let scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+            
+            if (scrollTop > lastScrollTop && scrollTop > 100) {
+                navbar.style.top = "-100px";
+            } else {
+                navbar.style.top = "0";
+            }
+            
+            lastScrollTop = scrollTop <= 0 ? 0 : scrollTop;
+        });
+        
+        // Hover effects for all headlines
+        document.querySelectorAll('.headline-content h2, .card h3, .featured-content h1').forEach(heading => {
+            heading.addEventListener('mouseenter', function() {
+                this.style.textDecorationColor = '#ffad33';
+            });
+            heading.addEventListener('mouseleave', function() {
+                this.style.textDecorationColor = 'transparent';
+            });
+        });
+    </script>
+</body>
+</html>
